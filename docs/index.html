@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<style>
+:root{--bg:#faf9f7;--card:#fff;--ink:#1a1a1a;--muted:#6b6b6b;--accent:#7c5cff;--line:#e5e2dc;--new:#0a7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#161519;--card:#211f26;--ink:#ece9f1;--muted:#9b96a5;--line:#37343e;--new:#4ade80}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;padding:16px;max-width:720px;margin:0 auto}
+h1{font-size:22px;margin-bottom:2px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 13px;font-size:13px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:block;text-decoration:none;color:var(--ink)}
+.card .t{font-weight:600}
+.card .s{color:var(--muted);font-size:13px;margin-top:3px}
+.badge{color:var(--new);font-size:12px;font-weight:700;margin-right:6px}
+</style></head><body>
+<h1>Job Finder</h1>
+<div class="meta">Updated 2026-08-13 13:59 UTC · 8 matches</div>
+<input type="search" id="q" placeholder="Filter by title, company…">
+<div class="filters" id="filters"></div>
+<div id="list"></div>
+<script>
+const JOBS=[{"title": "Project Director, Qualitative Research", "company": "M3 USA", "url": "https://jobicy.com/jobs/145885-project-director-qualitative-research", "date": "2026-08-11", "salary": "", "location": "UK", "track": "Data Research", "source": "jobicy", "new": true}, {"title": "Power BI Architect", "company": "Tiger Analytics", "url": "https://jobicy.com/jobs/143584-power-bi-architect", "date": "2026-07-26", "salary": "", "location": "USA", "track": "Data Storytelling & Visualization", "source": "jobicy", "new": true}, {"title": "Research Specialist - Fully Remote | Upto $60/hr", "company": "mercor", "url": "https://himalayas.app/companies/mercor/jobs/research-specialist-fully-remote-upto-60-hr-583943839", "date": "2026-08-13", "salary": "$50-$60/hr", "location": "United States", "track": "Data Research", "source": "himalayas", "new": true}, {"title": "Part Time Court Researcher - Hardin County, KY", "company": "First Advantage", "url": "https://jobicy.com/jobs/150389-part-time-court-researcher-hardin-county-ky", "date": "2026-08-09", "salary": "", "location": "USA", "track": "Data Research", "source": "jobicy", "new": true}, {"title": "Data Analyst (No Experience Required)", "company": "Peroptyx", "url": "https://www.workingnomads.com/job/go/1775628/", "date": "2026-08-06", "salary": "", "location": "Canada", "track": "Data Research", "source": "workingnomads", "new": true}, {"title": "Senior Data Analyst", "company": "Salesloft", "url": "https://jobicy.com/jobs/142571-senior-data-analyst-3", "date": "2026-07-26", "salary": "", "location": "Mexico", "track": "Data Research", "source": "jobicy", "new": true}, {"title": "Online Data Analyst United States Spanish Speaker", "company": "TELUS Digital", "url": "https://www.workingnomads.com/job/go/1743873/", "date": "2026-07-22", "salary": "", "location": "Texas, USA", "track": "Data Research", "source": "workingnomads", "new": true}, {"title": "Data Analyst (Product & Customer Analytics)", "company": "Oowlish Technology", "url": "https://jobicy.com/jobs/149448-data-analyst-product-customer-analytics", "date": "2026-07-20", "salary": "", "location": "Brazil", "track": "Data Research", "source": "jobicy", "new": true}],TRACKS=["Grant Writing & Fundraising", "Data Storytelling & Visualization", "Data Research"];let track=null,q="";
+const fEl=document.getElementById("filters"),lEl=document.getElementById("list");
+function render(){
+ fEl.innerHTML=["All",...TRACKS].map(t=>`<button class="${(t==="All"?!track:track===t)?"on":""}" data-t="${t}">${t.replace(" & "," / ")}</button>`).join("");
+ const rows=JOBS.filter(j=>(!track||j.track===track)&&(!q||(j.title+" "+j.company).toLowerCase().includes(q)));
+ lEl.innerHTML=rows.map(j=>`<a class="card" href="${j.url}" target="_blank" rel="noopener">
+  <div class="t">${j.new?'<span class="badge">NEW</span>':''}${esc(j.title)}</div>
+  <div class="s">${esc(j.company)}${j.salary?" · "+esc(j.salary):""}${j.location?" · "+esc(j.location):""}${j.date?" · "+j.date:""} · ${j.source}</div></a>`).join("")
+  ||'<div class="meta">No matches.</div>';
+}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+fEl.addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;track=t==="All"?null:t;render()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.toLowerCase();render()});
+render();
+</script></body></html>

@@ -1,0 +1,60 @@
+{
+  "_readme": "Edit this file from your phone (GitHub app or mobile web: open file, tap pencil icon, commit). The next run picks up changes. Keywords are case-insensitive substrings; phrases match as phrases.",
+  "tracks": {
+    "Grant Writing & Fundraising": {
+      "title_keywords": [
+        "grant writer", "grant writing", "grants manager", "grant manager",
+        "grants specialist", "grants coordinator", "grant coordinator",
+        "proposal writer", "proposal manager", "proposal specialist",
+        "fundrais", "philanthrop", "donor relations", "major gifts",
+        "development officer", "development director", "advancement",
+        "stewardship", "capital campaign", "annual giving", "prospect research"
+      ],
+      "any_keywords": [
+        "grant", "grants", "fundrais", "philanthrop", "nonprofit", "non-profit",
+        "donor", "foundation relations", "capital campaign", "case for support"
+      ]
+    },
+    "Data Storytelling & Visualization": {
+      "title_keywords": [
+        "data storytell", "storytell", "data visualization", "data visualisation",
+        "dataviz", "data journalist", "data journalism", "visualization",
+        "visualisation", "infographic", "insights analyst", "bi analyst",
+        "business intelligence analyst", "tableau", "power bi", "looker",
+        "data communicat", "editorial", "content strategist"
+      ],
+      "any_keywords": [
+        "data storytell", "storytelling", "data visualization", "dataviz",
+        "data journalism", "infographic", "narrative", "tableau", "power bi"
+      ]
+    },
+    "Data Research": {
+      "title_keywords": [
+        "research analyst", "research associate", "research specialist",
+        "researcher", "policy analyst", "policy research", "osint",
+        "qualitative research", "program evaluation", "impact evaluation",
+        "evaluation specialist", "data analyst", "data researcher",
+        "data collection", "survey analyst", "search quality", "data quality analyst"
+      ],
+      "any_keywords": [
+        "osint", "open-source intelligence", "qualitative research",
+        "policy research", "program evaluation", "impact evaluation",
+        "data collection", "desk research", "secondary research"
+      ]
+    }
+  },
+  "exclude_title_keywords": [
+    "software engineer", "machine learning engineer", "ml engineer",
+    "data scientist", "data engineer", "devops", "salesforce developer",
+    "security researcher", "ux researcher", "user researcher",
+    "biology", "chemistry", "physics", "ai researcher",
+    "machine learning researcher",
+    "intern ", "internship", "postdoc", "clinical", "nurse", "physician",
+    "patient", "account executive", "account manager", "sales", "recruiter",
+    "customer support", "customer success", "security engineer",
+    "solutions consultant", "attorney", "paralegal"
+  ],
+  "min_score": 3,
+  "max_age_days": 45,
+  "max_per_track": 40
+}

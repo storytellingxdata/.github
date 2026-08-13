@@ -1,0 +1,45 @@
+name: Job Finder
+
+on:
+  schedule:
+    - cron: "0 14 * * *"   # daily ~7am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find jobs
+        run: python3 jobfinder/find_jobs.py
+
+      - name: Commit digest
+        run: |
+          git config user.name "job-finder-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add -A
+            git commit -m "Job digest $(date -u +%F)"
+            git push
+          else
+            echo "No changes today."
+          fi
+
+      - name: Notify via issue when new matches exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT=$(cat data/new_count.txt 2>/dev/null || echo 0)
+          if [ "$COUNT" -gt 0 ] && [ -s data/issue_body.md ]; then
+            gh issue create \
+              --title "Jobs: $COUNT new matches $(date -u +%F)" \
+              --body-file data/issue_body.md \
+              --repo "$GITHUB_REPOSITORY"
+          else
+            echo "No new matches; no issue created."
+          fi
