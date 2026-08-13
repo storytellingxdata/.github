@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 14 * * *"   # daily ~7am Pacific
   workflow_dispatch:
+  push:
+    branches: [main, claude/job-ad-finder-app-rc8rzp]
+    paths: ["jobfinder/**", ".github/workflows/job-finder.yml"]
 
 permissions:
   contents: write
