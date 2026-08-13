@@ -1,6 +1,6 @@
 # Job Digest
 
-_Updated 2026-08-13 13:59 UTC · 8 matches · 🆕 = first seen today · edit keywords in [`jobfinder/config.json`](jobfinder/config.json)_
+_Updated 2026-08-13 14:00 UTC · 8 matches · 🆕 = first seen today · edit keywords in [`jobfinder/config.json`](jobfinder/config.json)_
 
 ## Grant Writing & Fundraising (0)
 
